@@ -355,18 +355,7 @@
   object-fit: cover;
 }
 
-.archive-reveal > img,
-.archive-reveal a > img {
-  transition: opacity .9s ease, transform .9s cubic-bezier(.2, .65, .35, 1);
-}
-
-.archive-reveal:not(.archive-reveal--visible):not(:focus-within) > img,
-.archive-reveal:not(.archive-reveal--visible):not(:focus-within) a > img {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.archive-images--frames .archive-reveal:not(.archive-reveal--visible):not(:focus-within) img {
+.archive-images--frames .image-reveal:not(.image-reveal--visible):not(:focus-within) img {
   transform: scale(.94);
 }
 
@@ -470,15 +459,6 @@
   .archive-dao-photos figure:nth-of-type(2) { grid-area: 9 / 5 / 14 / 10; }
 
   .archive-images--frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .archive-reveal > img,
-  .archive-reveal a > img {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
 }
 
 .archive-lightbox {

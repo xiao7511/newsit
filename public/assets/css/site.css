@@ -125,7 +125,7 @@ img {
 .project-description p { margin: 0; }
 .project-description .project-size { margin-top: 24px; font-size: 13px; }
 .project-cover { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: min(100%, 560px); margin: 0; }
-.project-cover img { width: 100%; max-height: 82vh; object-fit: contain; }
+.project-cover img { width: 100%; height: auto; max-height: 82vh; object-fit: contain; }
 .project-gallery { margin-top: 50px; }
 .project-gallery figure { margin: 0; }
 .project-gallery img { width: 100%; height: auto; }
@@ -202,4 +202,24 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+.image-reveal > img,
+.image-reveal a > img {
+  transition: opacity .9s ease, transform .9s cubic-bezier(.2, .65, .35, 1);
+}
+
+.image-reveal:not(.image-reveal--visible):not(:focus-within) > img,
+.image-reveal:not(.image-reveal--visible):not(:focus-within) a > img {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-reveal > img,
+  .image-reveal a > img {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
