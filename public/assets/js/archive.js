@@ -98,58 +98,81 @@ if (archiveVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").match
 }
 
 const lightbox = document.querySelector(".archive-lightbox");
+const lightboxGallery = document.querySelector("[data-lightbox-gallery]");
 
-if (lightbox && typeof lightbox.showModal === "function") {
-  const links = Array.from(document.querySelectorAll("[data-lightbox]"));
+if (lightbox && lightboxGallery && typeof lightbox.showModal === "function") {
+  const slides = Array.from(lightboxGallery.querySelectorAll("figure img"));
   const image = lightbox.querySelector("img");
   const position = lightbox.querySelector(".archive-lightbox-position");
+  const doublePressWindow = 500;
+  const doublePressDistance = 24;
   let selected = 0;
   let opener;
   let previousTap;
   let lastTouchEnd = -Infinity;
+  let lastMouseClick = -Infinity;
 
   const showImage = (index) => {
     previousTap = undefined;
-    selected = (index + links.length) % links.length;
-    const link = links[selected];
-    image.src = link.href;
-    image.alt = link.querySelector("img").alt;
-    position.textContent = `${selected + 1} / ${links.length}`;
+    selected = (index + slides.length) % slides.length;
+    const slide = slides[selected];
+    image.src = slide.src;
+    image.alt = slide.alt;
+    position.textContent = `${selected + 1} / ${slides.length}`;
   };
 
-  links.forEach((link, index) => {
+  const showNextImage = () => showImage(selected + 1);
+
+  lightboxGallery.querySelectorAll("[data-lightbox]").forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const index = slides.indexOf(link.querySelector("img"));
+      if (index < 0) return;
       event.preventDefault();
       opener = link;
+      lastTouchEnd = -Infinity;
+      lastMouseClick = -Infinity;
       showImage(index);
       lightbox.showModal();
     });
   });
 
   lightbox.querySelector(".archive-lightbox-previous").addEventListener("click", () => showImage(selected - 1));
-  const showNextImage = () => showImage(selected + 1);
   lightbox.querySelector(".archive-lightbox-next").addEventListener("click", showNextImage);
 
-  const doubleTapWindow = 350;
-  const doubleTapDistance = 24;
+  const mouseDirection = (clientX) => {
+    const bounds = image.getBoundingClientRect();
+    return clientX < bounds.left + bounds.width / 2 ? -1 : 1;
+  };
 
-  image.addEventListener("dblclick", () => {
-    // Touch browsers can dispatch a mouse double-click after two taps.
-    if (performance.now() - lastTouchEnd > doubleTapWindow) showNextImage();
+  const isTouchClick = (event) => event.pointerType === "touch" || event.sourceCapabilities?.firesTouchEvents
+    || (!event.pointerType && performance.now() - lastTouchEnd <= doublePressWindow);
+
+  image.addEventListener("click", (event) => {
+    if (isTouchClick(event)) return;
+    lastMouseClick = performance.now();
+    showImage(selected + mouseDirection(event.clientX));
   });
+
+  image.addEventListener("dblclick", (event) => {
+    // Desktop browsers normally send both click events before the double-click.
+    if (isTouchClick(event) || performance.now() - lastMouseClick <= doublePressWindow) return;
+    showImage(selected + 2 * mouseDirection(event.clientX));
+  });
+
   image.addEventListener("pointerup", ({ pointerType, isPrimary, clientX, clientY }) => {
     if (pointerType !== "touch" || !isPrimary) return;
 
     const time = performance.now();
     lastTouchEnd = time;
-    if (previousTap && time - previousTap.time <= doubleTapWindow
-      && Math.hypot(clientX - previousTap.x, clientY - previousTap.y) <= doubleTapDistance) {
+    if (previousTap && time - previousTap.time <= doublePressWindow
+      && Math.hypot(clientX - previousTap.x, clientY - previousTap.y) <= doublePressDistance) {
       showNextImage();
     } else {
       previousTap = { time, x: clientX, y: clientY };
     }
   });
+
   image.addEventListener("pointercancel", () => { previousTap = undefined; });
   image.addEventListener("contextmenu", (event) => event.preventDefault());
   lightbox.addEventListener("keydown", (event) => {
