@@ -1,0 +1,237 @@
+.archive-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
+.archive-gallery--masonry {
+  grid-auto-flow: row dense;
+  grid-auto-rows: 1px;
+}
+
+.archive-gallery a,
+.archive-images a {
+  display: block;
+}
+
+.archive-gallery a:focus-visible,
+.archive-images a:focus-visible {
+  outline-offset: -3px;
+}
+
+.archive-project {
+  padding-block: 28px 80px;
+}
+
+.archive-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.archive-back:hover {
+  color: var(--accent);
+}
+
+.archive-project-hero {
+  position: relative;
+}
+
+.archive-project-hero h1 {
+  margin: 0;
+  font-size: clamp(35px, 7vw, 100px);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.archive-project-hero--overlay {
+  display: grid;
+  min-height: clamp(330px, 54vw, 760px);
+  place-items: center;
+  background: #252525;
+  color: #fff;
+  text-align: center;
+}
+
+.archive-project-hero--overlay img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .58;
+}
+
+.archive-hero-copy {
+  position: relative;
+  padding: 32px 16px;
+}
+
+.archive-hero-copy p {
+  margin: 20px 0 0;
+  font-size: clamp(14px, 2vw, 23px);
+}
+
+.archive-project-hero--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(18px, 4vw, 64px);
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.archive-project-hero--split img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.archive-project-hero--video {
+  background: #191919;
+}
+
+.archive-project-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.archive-project-hero--video img {
+  position: absolute;
+  inset: 0;
+  width: 56%;
+  height: 62%;
+  margin: auto;
+  object-fit: contain;
+}
+
+.archive-images {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.archive-images figure {
+  margin: 0;
+}
+
+.archive-images img {
+  width: 100%;
+  height: auto;
+}
+
+.archive-images--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.archive-images--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.archive-images--feature {
+  width: min(100%, 1100px);
+  margin-inline: auto;
+}
+
+.archive-images--masonry {
+  display: block;
+  columns: 2 270px;
+  column-gap: 16px;
+}
+
+.archive-images--masonry figure {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+.archive-images--frames {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 44px);
+}
+
+.archive-images--frames img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.archive-preview-title {
+  margin: 54px 0 0;
+  text-align: center;
+}
+
+.archive-lightbox {
+  width: min(100% - 20px, 1440px);
+  height: min(100% - 20px, 1000px);
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 48px 12px 30px;
+  background: #141414;
+  color: #fff;
+}
+
+.archive-lightbox[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.archive-lightbox::backdrop {
+  background: rgba(0, 0, 0, .83);
+}
+
+html:has(.archive-lightbox[open]) {
+  overflow: hidden;
+}
+
+.archive-lightbox img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.archive-lightbox button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #303030;
+  color: inherit;
+  font: 30px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.archive-lightbox button:focus-visible {
+  outline-color: #fff;
+  outline-offset: 2px;
+}
+
+.archive-lightbox form {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+}
+
+.archive-lightbox-position {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .archive-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-project { padding-block: 18px 52px; }
+  .archive-project-hero--split { grid-template-columns: 1fr; }
+  .archive-project-hero--split img { max-height: 60vh; }
+  .archive-images--two, .archive-images--three { grid-template-columns: 1fr; }
+  .archive-images--frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-lightbox { padding-inline: 6px; }
+  .archive-lightbox[open] { column-gap: 4px; }
+}
