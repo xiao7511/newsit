@@ -105,8 +105,11 @@ if (lightbox && typeof lightbox.showModal === "function") {
   const position = lightbox.querySelector(".archive-lightbox-position");
   let selected = 0;
   let opener;
+  let previousTap;
+  let lastTouchEnd = -Infinity;
 
   const showImage = (index) => {
+    previousTap = undefined;
     selected = (index + links.length) % links.length;
     const link = links[selected];
     image.src = link.href;
@@ -125,10 +128,33 @@ if (lightbox && typeof lightbox.showModal === "function") {
   });
 
   lightbox.querySelector(".archive-lightbox-previous").addEventListener("click", () => showImage(selected - 1));
-  lightbox.querySelector(".archive-lightbox-next").addEventListener("click", () => showImage(selected + 1));
+  const showNextImage = () => showImage(selected + 1);
+  lightbox.querySelector(".archive-lightbox-next").addEventListener("click", showNextImage);
+
+  const doubleTapWindow = 350;
+  const doubleTapDistance = 24;
+
+  image.addEventListener("dblclick", () => {
+    // Touch browsers can dispatch a mouse double-click after two taps.
+    if (performance.now() - lastTouchEnd > doubleTapWindow) showNextImage();
+  });
+  image.addEventListener("pointerup", ({ pointerType, isPrimary, clientX, clientY }) => {
+    if (pointerType !== "touch" || !isPrimary) return;
+
+    const time = performance.now();
+    lastTouchEnd = time;
+    if (previousTap && time - previousTap.time <= doubleTapWindow
+      && Math.hypot(clientX - previousTap.x, clientY - previousTap.y) <= doubleTapDistance) {
+      showNextImage();
+    } else {
+      previousTap = { time, x: clientX, y: clientY };
+    }
+  });
+  image.addEventListener("pointercancel", () => { previousTap = undefined; });
+  image.addEventListener("contextmenu", (event) => event.preventDefault());
   lightbox.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") showImage(selected - 1);
-    else if (event.key === "ArrowRight") showImage(selected + 1);
+    else if (event.key === "ArrowRight") showNextImage();
     else return;
     event.preventDefault();
   });
