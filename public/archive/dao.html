@@ -7,36 +7,51 @@
     <meta name="description" content="Avian Archipelago, a project by Dorisy Ye.">
     <title>Avian Archipelago — DORISY YE</title>
     <link rel="stylesheet" href="../assets/css/site.css?v=2">
-    <link rel="stylesheet" href="../assets/css/archive.css?v=1">
+    <link rel="stylesheet" href="../assets/css/archive.css?v=2">
     <script src="../assets/js/site.js?v=2" defer></script>
+    <script src="../assets/js/archive.js?v=2" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="../index.html" aria-label="DORISY YE, home">
-        <img src="../assets/images/brand-icon.webp" alt="DORISY YE">
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <a href="../index.html">Work</a>
-        <a href="../about.html">About</a>
-        <a href="../archive.html">Archive</a>
-      </nav>
+  <body class="archive-site">
+    <header class="archive-header" data-archive-header>
+      <a class="archive-brand" href="../index.html">DORISY YE</a>
+      <button class="archive-menu-toggle" type="button" aria-expanded="false" aria-controls="archive-navigation">
+        <span class="visually-hidden">Menu</span>
+        <span class="archive-menu-lines" aria-hidden="true"></span>
+      </button>
+      <div class="archive-navigation" id="archive-navigation">
+        <nav class="archive-primary-nav" aria-label="Main navigation">
+          <a href="../index.html">Work</a>
+          <a href="../about.html">About</a>
+          <a href="../archive.html">Archive</a>
+        </nav>
+        <div class="archive-header-actions">
+          <a href="https://apricot-yellow-ts7f.squarespace.com/account/frame/login" aria-label="Login" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons/archive-navigation.svg#login"></use></svg><span>Login</span>
+          </a>
+          <a href="https://instagram.com/squarespace" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons/archive-navigation.svg#instagram"></use></svg>
+          </a>
+          <a href="https://twitter.com/squarespace" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons/archive-navigation.svg#twitter"></use></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/squarespace" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons/archive-navigation.svg#linkedin"></use></svg>
+          </a>
+        </div>
+      </div>
     </header>
 
     <main id="main" class="archive-project">
-      <a class="archive-back" href="../archive.html">← Archive</a>
-
-      <header class="archive-project-hero archive-project-hero--overlay">
-        <img src="../assets/images/archive/dao-01.webp" width="2400" height="1140" alt="" fetchpriority="high" decoding="async">
-        <div class="archive-hero-copy">
-          <h1>Avian Archipelago</h1>
-        </div>
+      <header class="archive-project-hero archive-layout archive-dao-hero">
+        <h1>Avian Archipelago</h1>
+        <img src="../assets/images/archive/dao-01.webp" width="2400" height="1140" alt="Avian Archipelago illustrated character and landscape lineup" fetchpriority="high" decoding="async">
       </header>
 
-      <section class="archive-images archive-images--two" aria-label="Avian Archipelago images">
+      <section class="archive-images archive-layout archive-dao-photos" aria-label="Avian Archipelago images">
         <figure><img src="../assets/images/archive/dao-02.webp" width="2400" height="1800" alt="Avian Archipelago, image 2" loading="lazy" decoding="async"></figure>
         <figure><img src="../assets/images/archive/dao-03.webp" width="2400" height="1800" alt="Avian Archipelago, image 3" loading="lazy" decoding="async"></figure>
       </section>
+      <div class="archive-project-return"><a class="archive-back" href="../archive.html">← Archive</a></div>
     </main>
 
     <footer class="site-footer">

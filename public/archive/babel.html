@@ -7,26 +7,42 @@
     <meta name="description" content="Farewell, Tower of Babel, a project by Dorisy Ye.">
     <title>Farewell, Tower of Babel — DORISY YE</title>
     <link rel="stylesheet" href="../assets/css/site.css?v=2">
-    <link rel="stylesheet" href="../assets/css/archive.css?v=1">
+    <link rel="stylesheet" href="../assets/css/archive.css?v=2">
     <script src="../assets/js/site.js?v=2" defer></script>
+    <script src="../assets/js/archive.js?v=2" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="../index.html" aria-label="DORISY YE, home">
-        <img src="../assets/images/brand-icon.webp" alt="DORISY YE">
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <a href="../index.html">Work</a>
-        <a href="../about.html">About</a>
-        <a href="../archive.html">Archive</a>
-      </nav>
+  <body class="archive-site archive-site--dark">
+    <header class="archive-header" data-archive-header>
+      <a class="archive-brand" href="../index.html">DORISY YE</a>
+      <button class="archive-menu-toggle" type="button" aria-expanded="false" aria-controls="archive-navigation">
+        <span class="visually-hidden">Menu</span>
+        <span class="archive-menu-lines" aria-hidden="true"></span>
+      </button>
+      <div class="archive-navigation" id="archive-navigation">
+        <nav class="archive-primary-nav" aria-label="Main navigation">
+          <a href="../index.html">Work</a>
+          <a href="../about.html">About</a>
+          <a href="../archive.html">Archive</a>
+        </nav>
+        <div class="archive-header-actions">
+          <a href="https://apricot-yellow-ts7f.squarespace.com/account/frame/login" aria-label="Login" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons/archive-navigation.svg#login"></use></svg><span>Login</span>
+          </a>
+          <a href="https://instagram.com/squarespace" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons/archive-navigation.svg#instagram"></use></svg>
+          </a>
+          <a href="https://twitter.com/squarespace" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons/archive-navigation.svg#twitter"></use></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/squarespace" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons/archive-navigation.svg#linkedin"></use></svg>
+          </a>
+        </div>
+      </div>
     </header>
 
     <main id="main" class="archive-project">
-      <a class="archive-back" href="../archive.html">← Archive</a>
-
-      <header class="archive-project-hero archive-project-hero--overlay">
+      <header class="archive-project-hero archive-project-hero--overlay archive-project-hero--babel">
         <img src="../assets/images/archive/babel-01.webp" width="544" height="955" alt="" fetchpriority="high" decoding="async">
         <div class="archive-hero-copy">
           <h1>Farewell,<br>Tower of Babel</h1>
@@ -34,16 +50,15 @@
         </div>
       </header>
 
-      <section class="archive-images archive-images--two" aria-label="Farewell, Tower of Babel images">
+      <section class="archive-images archive-layout archive-babel-spread" aria-label="Farewell, Tower of Babel images">
         <figure><img src="../assets/images/archive/babel-02.webp" width="962" height="897" alt="Farewell, Tower of Babel, image 2" loading="lazy" decoding="async"></figure>
         <figure><img src="../assets/images/archive/babel-03.webp" width="934" height="897" alt="Farewell, Tower of Babel, image 3" loading="lazy" decoding="async"></figure>
-      </section>
-
-      <section class="archive-images archive-images--three" aria-label="Farewell, Tower of Babel images">
         <figure><img src="../assets/images/archive/babel-04.webp" width="909" height="635" alt="Farewell, Tower of Babel, image 4" loading="lazy" decoding="async"></figure>
         <figure><img src="../assets/images/archive/babel-05.webp" width="997" height="689" alt="Farewell, Tower of Babel, image 5" loading="lazy" decoding="async"></figure>
         <figure><img src="../assets/images/archive/babel-06.webp" width="933" height="678" alt="Farewell, Tower of Babel, image 6" loading="lazy" decoding="async"></figure>
       </section>
+
+      <div class="archive-project-return"><a class="archive-back" href="../archive.html">← Archive</a></div>
     </main>
 
     <footer class="site-footer">
