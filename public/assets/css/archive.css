@@ -507,6 +507,8 @@
 
 .archive-lightbox::backdrop {
   background: transparent;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 html:has(.archive-lightbox[open]) {
